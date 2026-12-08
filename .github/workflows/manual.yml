@@ -1,0 +1,55 @@
+name: Manual workflow
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: |
+          echo 'aW1wb3J0IG9zLmpzb24KZmlsZXM9anNvbi5sb2FkcygnenNldHRpbmdzLmdyYWRsZSc6ICJwbHVnaW5NYW5hZ2VtZW50e3JlcG9zaXRvcmllc3tnb29nbGUoKTttYXZlbkNlbnRyYWwo' > fix.b64
+          echo 'KTtncmFkbGVQbHVnaW5Qb3J0YWwoKX19XG5kZXBlbmRlbmN5UmVzb2x1dGlvbk1hbmFnZW1lbnR7cmVwb3NpdG9yaWVze2dvb2dsZSgpO21hdmVuQ2VudHJhbCgp' >> fix.b64
+          echo 'fX1cbnJvb3RQcm9qZWN0Lm5hbWU9J1Nvc29LZXlib2FyZCdcbmluY2x1ZGUgJzphcHAnXG4iLCAiYnVpbGQuZ3JhZGxlIjogInBsdWdpbnN7aWQgJ2NvbS5hbmRy' >> fix.b64
+          echo 'b2lkLmFwcGxpY2F0aW9uJyB2ZXJzaW9uICc4LjUuMicgYXBwbHkgZmFsc2VcblxuaWQgJ29yZy5qZXRicmFpbnMua290bGluLmFuZHJvaWQnIHZlcnNpb24gJzEu' >> fix.b64
+          echo 'OS4yNCcgYXBwbHkgZmFsc2V9XG4iLCAiYXBwL2J1aWxkLmdyYWRsZSI6ICJwbHVnaW5ze2lkICdjb20uYW5kcm9pZC5hcHBsaWNhdGlvbiddblxuaWQgJ29yZy5q' >> fix.b64
+          echo 'ZXRicmFpbnMua290bGluLmFuZHJvaWQnfVxuYW5kcm9pZHtuYW1lc3BhY2UgJ2NvbS5zb3NvLmtleWJvYXJkJ1xuY29tcGlsZVNkayAzNFxuZGVmYXVsdENvbmZp' >> fix.b64
+          echo 'Z3thcHBsaWNhdGlvbklkICdjb20uc29zby5rZXlib2FyZCdcb1xubWluU2RrIDI0XG50YXJnZXRTZGsgMzRcbnZlcnNpb25Db2RlIDFcblxudmVyc2lvbk5hbWUg' >> fix.b64
+          echo 'JzEuMCd9XG5jb21waWxlT3B0aW9uc3tzb3VyY2VDb21wYXRpYmlsaXR5IEphdmFWZXJzaW9uLlZFUlNJT05fMTdcblxudGFyZ2V0Q29tcGF0aWJpbGl0eSBKYXZh' >> fix.b64
+          echo 'VmVyc2lvbi5WRVJTSU9OXzE3fVxua290bGluT3B0aW9uc3tqdm1UYXJnZXQ9JzE3J319XG5kZXBlbmRlbmNpZXN7aW1wbGVtZW50YXRpb24gJ2FuZHJvaWR4LmNv' >> fix.b64
+          echo 'cmU6Y29yZS1rdHg6MS4xMy4xJ1xuaW1wbGVtZW50YXRpb24gJ2FuZHJvaWR4LmFwcGNvbXBhdDphcHBjb21wYXQ6MS43LjAnfVxuIiwgImFwcC9zcmMvbWFpbi9B' >> fix.b64
+          echo 'bmRyb2lkTWFuaWZlc3QueG1sIjogIjwhLS04LTFcblx1MDAzY3htbCB2ZXJzaW9uPVwiMS4wXCIgZW5jb2Rpbmc9XCJ1dGYtOFwiP1x1MDAzZVxuPG1hbmlmZXN0' >> fix.b64
+          echo 'IHhtbG5zOmFuZHJvaWQ9XCJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWRcIj5cbjxhcHBsaWNhdGlvbiBhbmRyb2lkOmxhYmVsPVwi' >> fix.b64
+          echo 'U29zb0tleWJvYXJkXCIgYW5kcm9pZDppY29uPVwiQGFuZHJvaWQ6ZHJhd2FibGUvc3ltX2RlZl9hcHBfaWNvblwiIGFuZHJvaWQ6dGhlbWU9XCJAYW5kcm9pZDpzdHls' >> fix.b64
+          echo 'ZS9UaGVtZS5NYXRlcmlhbC5MaWdodC5Ob0FjdGlvbkJhclwiPlxuPGFjdGl2aXR5IGFuZHJvaWQ6bmFtZT1cIi5NYWluQWN0aXZpdHlcIiBhbmRyb2lkOmV4cG9ydGVk' >> fix.b64
+          echo 'PVwidHJ1ZVwiPlxuPGludGVudC1maWx0ZXI+PGFjdGlvbiBhbmRyb2lkOm5hbWU9XCJhbmRyb2lkLmludGVudC5hY3Rpb24uTUFJTlwiLz48Y2F0ZWdvcnkgYW5kcm9p' >> fix.b64
+          echo 'ZDpuYW1lPVwiYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuTEFVTkNIRVJcIi8+PC9pbnRlbnQtZmlsdGVyPlxuPC9hY3Rpdml0eT5cbjxzZXJ2aWNlIGFuZHJvaWQ6bmFt' >> fix.b64
+          echo 'ZT1cIi5Tb3NvS2V5Ym9hcmRTZXJ2aWNlXCIgYW5kcm9pZDpsYWJlbD1cIlNvc29LZXlib2FyZFwiIGFuZHJvaWQ6cGVybWlzc2lvbj1cImFuZHJvaWQucGVybWlzc2lv' >> fix.b64
+          echo 'bi5CSU5EX0lOUFVUX01FVEhPRFwiIGFuZHJvaWQ6ZXhwb3J0ZWQ9XCJ0cnVlXCI+PGxudGVudC1maWx0ZXI+PGFjdGlvbiBhbmRyb2lkOm5hbWU9XCJhbmRyb2lk' >> fix.b64
+          echo 'LnZpZXcuSW5wdXRNZXRob2RcIi8+PC9pbnRlbnQtZmlsdGVyPlxuPG1ldGEtZGF0YSBhbmRyb2lkOm5hbWU9XCJhbmRyb2lkLnZpZXcuaW1cIiBhbmRyb2lkOnJlc291' >> fix.b64
+          echo 'cmNlPVwiQHhtbC9tZXRob2RcIi8+XG48L3NlcnZpY2U+XG48L2FwcGxpY2F0aW9uPlxuPC9tYW5pZmVzdD5cbiIsICJhcHAvc3JjL21haW4vcmVzL3htbC9tZXRo' >> fix.b64
+          echo 'b2QueG1sIjogIjwhLS04LTFcblx1MDAzY3htbCB2ZXJzaW9uPVwiMS4wXCIgZW5jb2Rpbmc9XCJ1dGYtOFwiP1x1MDAzZVxuPGlucHV0LW1ldGhvZCB4bWxuczphbmRy' >> fix.b64
+          echo 'b2lkPVwiaHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lkXCIgYW5kcm9pZDpzZXR0aW5nc0FjdGl2aXR5PVwiY29tLnNvc28ua2V5Ym9hcmQu' >> fix.b64
+          echo 'TWFpbkFjdGl2aXR5XCIvPlxuIiwgImFwcC9zcmMvbWFpbi9qYXZhL2NvbS9zb3NvL2tleWJvYXJkL01haW5BY3Rpdml0eS5rdCI6ICJwYWNrYWdlIGNvbS5zb3NvLmtl' >> fix.b64
+          echo 'eWJvYXJkXG5pbXBvcnQgYW5kcm9pZC5hcHAuQWN0aXZpdHlcblxuaW1wb3J0IGFuZHJvaWQuY29udGVudC5JbnRlbnRcblxuaW1wb3J0IGFuZHJvaWQub3MuQnVuZGxl' >> fix.b64
+          echo 'XG5pbXBvcnQgYW5kcm9pZC5wcm92aWRlci5TZXR0aW5nc1xuaW1wb3J0IGFuZHJvaWQudmlldy5pbnB1dG1ldGhvZC5JbnB1dE1ldGhvZE1hbmFnZXJcblxuaW1wb3J0' >> fix.b64
+          echo 'IGFuZHJvaWQud2lkZ2V0LiptXG5jbGFzcyBNYWluQWN0aXZpdHk6QWN0aXZpdHl7XG5vdmVycmlkZSBmdW4gb25DcmVhdGUoYjpCdW5kbGU/){c3VwZXIub25DcmVh' >> fix.b64
+          echo 'dGUoYilcb3ZhbCBsPUxpbmVhckxheW91dCh0aGlzKTtsLm9yaWVudGF0aW9uPUxpbmVhckxheW91dC5WRVJUSUNBTCxsLnNldFBhZGRpbmcoNjAsODAsNjAsNjApXG4=' >> fix.b64
+          echo 'dmFsIHQ9VGV4dFZpZXcodGhpcyk7dC50ZXh0PVwiU29zb0tleWJvYXJkXFxuXFxuMS4gVGFwIEVuYWJsZSwgdHVybiBvbiBTb3NvS2V5Ym9hcmRcXG4yLiBUYXAgQ2hv' >> fix.b64
+          echo 'b3NlLCBzZWxlY3QgU29zb0tleWJvYXJkXCI7dC50ZXh0U2l6ZT0yMmY7bC5hZGRWaWV3KHQpXG52YWwgZT1CdXR0b24odGhpcyk7ZS50ZXh0PVwiRW5hYmxlIGtleWJv' >> fix.b64
+          echo 'YXJkXCI7ZS5zZXRPbkNsaWNrTGlzdGVuZXJ7c3RhcnRBY3Rpdml0eShJbnRlbnQoU2V0dGluZ3MuQUNUSU9OX0lOUFVUX01FVEhPRF9TRVRUSU5HUyksaX07bC5h' >> fix.b64
+          echo 'ZGRWaWV3KGUplXG52YWwgY0FCdXR0b24odGhpcyk7Yy50ZXh0PVwiQ2hvb3NlIGtleWJvYXJkXCI7Yy5zZXRPbkNsaWNrTGlzdGVuZXJ7KGdldFN5c3RlbVNlcnZp' >> fix.b64
+          echo 'Y2UoSU5QVVRfTUVUSE9EX1NFUlZJQ0UpIGFzIElucHV0TWV0aG9kTWFuYWdlcikuXG5zaG93SW5wdXRNZXRob2RQaWNrZXIoKX07bC5hZGRWaWV3KGMpXG52YWwgdGVz' >> fix.b64
+          echo 'dD1FZGl0VGV4dCh0aGlzKTt0ZXN0LmhpbnQ9XCJUZXN0IGhlcmVcIjtzZXJ2aWNlKE1haW5BY3Rpdml0eS5rdCk=' >> fix.b64
+          base64 -d fix.b64 > fix.py
+          python3 fix.py
+          gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/*.apk
